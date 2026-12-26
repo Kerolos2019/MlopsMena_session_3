@@ -1,0 +1,58 @@
+# ---- Secrets ----
+.env
+.env.*
+!.env.example
+*.key
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+ENV/
+.conda/
+.python-version
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+.jupyter/
+profile_default/
+ipython_config.py
+
+# ---- LangGraph / LangSmith local state ----
+.langgraph_api/
+*/.langgraph_api/
+.langgraph/
+*.pckl
+
+# ---- Vector stores / local indexes ----
+faiss_index/
+*.faiss
+*.pkl
+chroma/
+.chroma/
+
+# ---- Caches & tooling ----
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipython/
+
+# ---- Editors / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
