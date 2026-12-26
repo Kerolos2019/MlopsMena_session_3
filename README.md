@@ -11,6 +11,7 @@ plus a small standalone graph for LangGraph Studio. Every notebook runs on the
 | [`1-streaming.ipynb`](1-streaming.ipynb) | A minimal chatbot graph with `MemorySaver` checkpointing, then streaming it three ways: `.stream()` with `stream_mode="values"` vs `"updates"`, and token-level streaming with `.astream_events(version="v2")`. |
 | [`7-ReActAgents.ipynb`](7-ReActAgents.ipynb) | The ReAct loop (act → observe → repeat) with `ToolNode` and `tools_condition`. Tools: Arxiv, Wikipedia, Tavily web search, and custom `add` / `multiply` / `divide`. Second half adds conversational memory via a checkpointer. |
 | [`1-AgenticRAG.ipynb`](1-AgenticRAG.ipynb) | Agentic RAG over two FAISS vector stores (LangGraph docs and LangChain docs) exposed as retriever tools. The graph grades retrieved documents for relevance and either generates an answer or rewrites the question and retries. |
+| [`streaming_app.py`](streaming_app.py) | **Streamlit teaching demo** built from `1-streaming.ipynb`: runs the same graph with `.invoke()` and with `.astream_events()` side by side and measures time-to-first-word against total time, so the difference is visible rather than described. |
 | [`3-Debugging/`](3-Debugging/) | `openai_agent.py` — a tool-calling graph packaged for **LangGraph Studio** / `langgraph dev`, wired up by `langgraph.json`. |
 
 ## Setup
@@ -59,6 +60,16 @@ Two notes on first run:
 - The `display(Image(...draw_mermaid_png()))` cells render graph diagrams through a remote
   Mermaid service, so they need network access. They are illustrative only — comment them
   out if the service is unreachable.
+
+**The Streamlit demo** —
+
+```bash
+streamlit run streaming_app.py
+```
+
+Ask it something long ("explain backpropagation in 200 words") — the gap only shows
+on answers big enough to take a few seconds. Note that "Run both" makes two API calls
+per question, one per side.
 
 **The Studio agent** —
 
